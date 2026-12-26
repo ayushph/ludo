@@ -17,7 +17,8 @@ function rollDie() {
 }
 
 const DEFAULT_RULES = {
-  sixToStart: true,         // must roll 6 to release a token
+  sixToStart: true,         // must roll 6 (or 1, if openOnOne) to release a token
+  openOnOne: true,          // a 1 can also release a token from base
   extraOnSix: true,         // extra turn after a 6
   extraOnCapture: true,     // extra turn after capturing
   extraOnHome: true,        // extra turn after sending a token home
@@ -68,7 +69,7 @@ class Game {
     p.tokens.forEach((t, i) => {
       if (t.rel === HOME_POS) return;            // already home
       if (t.rel < 0) {
-        if (dice === 6 || !this.rules.sixToStart) {
+        if (dice === 6 || (this.rules.openOnOne && dice === 1) || !this.rules.sixToStart) {
           // can only come out if start cell not blocked by own block
           moves.push({ tokenIdx: i, from: t.rel, to: 0 });
         }

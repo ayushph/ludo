@@ -16,7 +16,8 @@
   const seatState = {};   // color -> {type, name, difficulty}
 
   const RULE_DEFS = [
-    ['sixToStart', 'Must roll 6 to start'],
+    ['sixToStart', 'Need 6 (or 1) to start'],
+    ['openOnOne', 'Open on a 1 or a 6'],
     ['extraOnSix', 'Extra turn on a six'],
     ['extraOnCapture', 'Extra turn on capture'],
     ['extraOnHome', 'Extra turn reaching home'],

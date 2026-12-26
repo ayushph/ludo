@@ -1,5 +1,5 @@
 /* Ludo service worker — cache-first, full offline support. */
-const CACHE = 'ludo-v2';
+const CACHE = 'ludo-v3';
 const ASSETS = [
   './',
   './index.html',
